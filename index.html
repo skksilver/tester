@@ -285,7 +285,7 @@
             </div>
             <div>
                 <span class="font-heading font-bold text-2xl tracking-wide bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 bg-clip-text text-transparent">
-                   Aruha's 成人式 ✨
+                   白石海羽成人式 ✨
                 </span>
             </div>
         </div>
@@ -309,21 +309,23 @@
             <!-- Header Text -->
             <div class="text-center mb-6">
                 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2 text-slate-800 dark:text-pink-100 leading-snug" style="font-family: 'Zen Maru Gothic', 'Fredoka', sans-serif;">
-                    アルハのギャラリーへ<br>ようこそ <span class="inline-block animate-bounce">📸</span>
+                    海羽ギャラリーへ<br>ようこそ <span class="inline-block animate-bounce">📸</span>
                 </h1>
                 <p class="text-slate-600 dark:text-pink-200/80 text-base font-bold" style="font-family: 'Zen Maru Gothic', sans-serif;">
                     私の写真をかわいく撮ってくださいね 💖
                 </p>
                 <p class="text-slate-400 dark:text-pink-200/50 text-xs font-medium mt-2">
-                    Welcome to Aruha's Gallery — please take a good photo of me ✨
+                   please take a good photo of me ✨
                 </p>
             </div>
 
             <!-- Upload Area & Form -->
             <form id="uploadForm" class="space-y-5">
 
-                <!-- Native Mobile Camera Input -->
-                <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" />
+                <!-- Gallery input (no "capture" = phone shows photo library / file picker) -->
+                <input type="file" id="photoInput" accept="image/*" class="hidden" />
+                <!-- Camera input ("capture" = opens the camera app directly on phones) -->
+                <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" />
 
                 <!-- Cute Interactive Dropzone -->
                 <div id="dropZone" class="border-3 border-dashed border-pink-300 dark:border-pink-800/60 hover:border-pink-400 dark:hover:border-pink-500 rounded-3xl p-6 text-center transition-all cursor-pointer bg-pink-50/50 dark:bg-pink-950/20 group hover:shadow-inner">
@@ -351,6 +353,18 @@
                         </button>
                     </div>
 
+                </div>
+
+                <!-- Camera / Gallery choice buttons -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="cameraBtn" class="py-3 px-3 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-400 text-white font-bold shadow-md shadow-pink-300/50 dark:shadow-none active:scale-95 transition-all flex items-center justify-center gap-2 text-sm" style="font-family: 'Zen Maru Gothic', sans-serif;">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>カメラで撮る</span>
+                    </button>
+                    <button type="button" id="galleryBtn" class="py-3 px-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 text-pink-600 dark:text-pink-300 border-2 border-pink-300 dark:border-pink-800 font-bold active:scale-95 transition-all flex items-center justify-center gap-2 text-sm" style="font-family: 'Zen Maru Gothic', sans-serif;">
+                        <i class="fa-solid fa-images"></i>
+                        <span>ギャラリーから選ぶ</span>
+                    </button>
                 </div>
 
                 <!-- Submit Button -->
@@ -498,6 +512,10 @@
         const themeIcon = document.getElementById('themeIcon');
         const dropZone = document.getElementById('dropZone');
         const photoInput = document.getElementById('photoInput');
+        const cameraInput = document.getElementById('cameraInput');
+        const cameraBtn = document.getElementById('cameraBtn');
+        const galleryBtn = document.getElementById('galleryBtn');
+        let selectedFile = null;
         const uploadPrompt = document.getElementById('uploadPrompt');
         const previewContainer = document.getElementById('previewContainer');
         const imagePreview = document.getElementById('imagePreview');
@@ -536,13 +554,22 @@
             photoInput.click();
         });
 
+        cameraBtn.addEventListener('click', () => cameraInput.click());
+        galleryBtn.addEventListener('click', () => photoInput.click());
+
         photoInput.addEventListener('change', () => {
             if (photoInput.files.length > 0) {
                 handleFileSelect(photoInput.files[0]);
             }
         });
+        cameraInput.addEventListener('change', () => {
+            if (cameraInput.files.length > 0) {
+                handleFileSelect(cameraInput.files[0]);
+            }
+        });
 
         function handleFileSelect(file) {
+            selectedFile = file;
             const reader = new FileReader();
             reader.onload = (e) => {
                 imagePreview.src = e.target.result;
@@ -563,6 +590,8 @@
 
         function clearPhotoSelection() {
             photoInput.value = '';
+            cameraInput.value = '';
+            selectedFile = null;
             imagePreview.src = '';
             previewContainer.classList.add('hidden');
             uploadPrompt.classList.remove('hidden');
@@ -575,7 +604,7 @@
         uploadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const file = photoInput.files[0];
+            const file = selectedFile;
             if (!file) return;
 
             // Check if credentials are set
