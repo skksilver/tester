@@ -1,577 +1,340 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Binus Hair Saloon</title>
-
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/skksilver/barber/main/IMG_5873.jpeg">
-
-    <!-- Tailwind CSS -->
+    <title>Snap & Share 💖</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- EmailJS Library -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Cinzel', 'serif'],
-                    },
                     colors: {
-                        dark: '#111111',
-                        charcoal: '#1A1A1A',
-                        lightgray: '#F9F9F9',
-                        midgray: '#E5E5E5',
+                        cute: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        pastel: {
+                            pink: '#ffd1dc',
+                            lavender: '#e6e6fa',
+                            cream: '#fff8f0',
+                            peach: '#ffdac1',
+                            mint: '#e0f6e5'
+                        }
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(5deg)' },
+                        },
+                        sparkle: {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(0.8)' },
+                            '50%': { opacity: '1', transform: 'scale(1.2)' },
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'float-medium': 'float 4s ease-in-out infinite',
+                        'sparkle-anim': 'sparkle 2s ease-in-out infinite',
+                        'pop-in': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
                     }
                 }
             }
-        };
-
-        // Initialize EmailJS safely
-        document.addEventListener('DOMContentLoaded', function() {
-            if (typeof emailjs !== 'undefined') {
-                emailjs.init("K0TFiUyU9mo-Zg6Ak");
-            }
-        });
+        }
     </script>
-
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            overflow-x: hidden;
+            font-family: 'Quicksand', sans-serif;
         }
-
-        /* Hero Animations */
-        @keyframes heroImageIn {
-            from {
-                opacity: 0;
-                transform: scale(1.08);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', cursive;
         }
-
-        @keyframes heroContentIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .glass-cute {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
         }
-
-        .hero-image {
-            animation: heroImageIn 1.5s ease-out forwards;
+        .dark .glass-cute {
+            background: rgba(30, 27, 46, 0.8);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
         }
-
-        .hero-content {
-            animation: heroContentIn 0.9s 0.35s ease-out both;
+        .heart-bg {
+            background-image: radial-gradient(#fda4af 1px, transparent 1px);
+            background-size: 24px 24px;
         }
-
-        /* Scroll Reveal */
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity 0.65s ease, transform 0.65s ease;
-        }
-
-        .reveal-on-scroll.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Hover Lift */
-        .hover-lift {
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-        }
-
-        .hover-lift:hover {
-            transform: translateY(-4px);
-        }
-
-        /* Mobile Optimization */
-        @media (max-width: 767px) {
-            .hero-section {
-                min-height: 520px;
-                height: 68vh;
-                max-height: 650px;
-            }
-
-            .hero-title {
-                font-size: 2.55rem;
-                line-height: 0.98;
-                letter-spacing: -0.04em;
-            }
+        .dark .heart-bg {
+            background-image: radial-gradient(#4c1d95 1px, transparent 1px);
+            background-size: 24px 24px;
         }
     </style>
 </head>
+<body class="h-full bg-gradient-to-br from-pink-100 via-purple-100 to-rose-100 dark:from-slate-950 dark:via-purple-950 dark:to-pink-950 text-slate-700 dark:text-slate-200 transition-colors duration-500 flex flex-col justify-between relative overflow-x-hidden min-h-screen">
 
-<body class="bg-white text-dark font-sans antialiased">
+    <!-- Heart Pattern Overlay -->
+    <div class="absolute inset-0 heart-bg opacity-40 pointer-events-none"></div>
 
-    <!-- FIXED HEADER WITH SEMI-TRANSPARENT NEPAL FLAG / BLUE-RED FADE BACKGROUND -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-midgray overflow-hidden">
-        
-        <!-- Custom Background Image Layer (Nepal Flag with Blue & Red Fading) -->
-        <div class="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none"
-             style="background-image: url('https://raw.githubusercontent.com/skksilver/SHINJUKU-CAPSULE-HOTEL/main/Firefly_Gemini%20Flash_make%20a%20nepals%20flag%20with%20a%20BLUE%20AND%20REd%20fading%20background%20colour%20%20469106.png');">
-        </div>
-
-        <!-- Light Overlay to prevent shine and ensure crisp text readability -->
-        <div class="absolute inset-0 bg-white/60 pointer-events-none"></div>
-
-        <div class="header-inner relative z-10 max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
-
-            <a href="#home" class="font-serif text-lg md:text-xl tracking-widest font-extrabold text-dark uppercase">
-                BINUS HAIR SALOON
-            </a>
-
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest font-bold text-dark">
-                <a href="#home" class="hover:text-gray-500 transition-colors">Home</a>
-                <a href="#services" class="hover:text-gray-500 transition-colors">Haircuts &amp; Services</a>
-                <a href="#access" class="hover:text-gray-500 transition-colors">Access &amp; Hours</a>
-                <button onclick="openBookingModal()" class="border-2 border-dark px-5 py-2.5 bg-dark text-white hover:bg-white hover:text-dark transition-all">
-                    Reservation
-                </button>
-            </nav>
-
-            <!-- Mobile Menu Toggle Button -->
-            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-1.5 text-dark" aria-label="Toggle Navigation">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
-
-        </div>
-
-        <!-- Mobile Drawer Menu -->
-        <div id="mobileMenu" class="hidden md:hidden relative z-10 bg-white/95 backdrop-blur-md border-b border-midgray px-5 py-4">
-            <div class="flex flex-col space-y-3 text-xs font-bold uppercase tracking-wider">
-                <a href="#home" onclick="toggleMobileMenu()">Home</a>
-                <a href="#services" onclick="toggleMobileMenu()">Haircuts &amp; Services</a>
-                <a href="#access" onclick="toggleMobileMenu()">Access &amp; Hours</a>
-                <button onclick="toggleMobileMenu(); openBookingModal();" class="w-full border-2 border-dark py-2.5 bg-dark text-white">
-                    Reservation
-                </button>
-            </div>
-        </div>
-
-    </header>
-
-    <!-- HERO SECTION -->
-    <section id="home" class="relative w-full min-h-screen pt-20 flex items-center bg-dark text-white overflow-hidden">
-        
-        <!-- Hero Background Image -->
-        <div class="absolute inset-0 z-0">
-            <img src="https://raw.githubusercontent.com/skksilver/barber/main/IMG_5873.jpeg" 
-                 alt="Barber Shop Interior" 
-                 class="w-full h-full object-cover opacity-40 hero-image">
-            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent"></div>
-        </div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-20 hero-content">
-            <span class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2 block">Exclusive Grooming Experience</span>
-            <h1 class="hero-title font-serif font-extrabold text-4xl md:text-6xl lg:text-7xl tracking-tight mb-6 uppercase">
-                CUTS, MODERN STYLE.
-            </h1>
-            <p class="hero-description text-gray-300 max-w-lg text-sm md:text-base font-light mb-8">
-                Precision haircutting, classic hot towel shaves, and personalized styling delivered in a sleek aesthetic environment.
-            </p>
-
-            <div class="hero-buttons flex flex-wrap items-center gap-4">
-                <button onclick="openBookingModal()" class="bg-white text-dark px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-gray-200 transition-colors">
-                    RESERVATION
-                </button>
-                <a href="#services" class="border border-white text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-dark transition-colors">
-                    CUT MENU
-                </a>
-            </div>
-
-            <!-- Stats Bar -->
-            <div class="stats grid grid-cols-2 sm:grid-cols-4 gap-6 mt-16 pt-8 border-t border-white/10 max-w-2xl">
-                <div>
-                    <div class="stats-number font-serif font-bold text-2xl md:text-3xl">10+</div>
-                    <div class="stats-label text-xs uppercase tracking-wider text-gray-400">Years Experience</div>
-                </div>
-                <div>
-                    <div class="stats-number font-serif font-bold text-2xl md:text-3xl">5K+</div>
-                    <div class="stats-label text-xs uppercase tracking-wider text-gray-400">Clients Served</div>
-                </div>
-                <div>
-                    <div class="stats-number font-serif font-bold text-2xl md:text-3xl">4.9 ★</div>
-                    <div class="stats-label text-xs uppercase tracking-wider text-gray-400">Customer Rating</div>
-                </div>
-                <div>
-                    <div class="stats-number font-serif font-bold text-2xl md:text-3xl">100%</div>
-                    <div class="stats-label text-xs uppercase tracking-wider text-gray-400">Precision Cut</div>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- SERVICES SECTION -->
-    <section id="services" class="section-mobile py-20 bg-lightgray">
-        <div class="max-w-7xl mx-auto px-4 md:px-8">
-            
-            <div class="text-center max-w-xl mx-auto mb-12">
-                <span class="section-subtitle text-xs uppercase tracking-widest text-gray-500 font-semibold block mb-2">Craftsmanship</span>
-                <h2 class="section-title font-serif font-bold text-3xl md:text-4xl uppercase tracking-wider">AVAILABLE HAIRCUTS</h2>
-            </div>
-
-            <!-- Category Filter Tabs -->
-            <div class="category-tabs flex justify-center flex-wrap gap-2 mb-10">
-                <button onclick="filterServices('all')" class="category-btn active px-5 py-2 text-xs font-bold uppercase tracking-widest bg-dark text-white border border-dark transition-colors">All</button>
-                <button onclick="filterServices('haircut')" class="category-btn px-5 py-2 text-xs font-bold uppercase tracking-widest bg-white text-dark border border-midgray hover:border-dark transition-colors">Haircuts</button>
-                <button onclick="filterServices('perm')" class="category-btn px-5 py-2 text-xs font-bold uppercase tracking-widest bg-white text-dark border border-midgray hover:border-dark transition-colors">Perms &amp; Color</button>
-                <button onclick="filterServices('package')" class="category-btn px-5 py-2 text-xs font-bold uppercase tracking-widest bg-white text-dark border border-midgray hover:border-dark transition-colors">Special Package</button>
-            </div>
-
-            <!-- Service Cards Grid -->
-            <div class="service-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <div class="service-card service-item haircut hover-lift bg-white border border-midgray p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-serif font-bold text-lg">Signature Fade &amp; Cut</h3>
-                            <span class="font-bold text-base">¥ 4,500</span>
-                        </div>
-                        <p class="text-xs text-gray-600 mb-4">Precision skin fade, scissor work, shampoo, head massage, and hot towel finish.</p>
-                    </div>
-                    <div>
-                        <span class="duration block text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-3">45 Mins</span>
-                        <button onclick="openBookingModal('Signature Fade & Cut')" class="w-full bg-dark text-white py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors">Book Service</button>
-                    </div>
-                </div>
-
-                <div class="service-card service-item haircut hover-lift bg-white border border-midgray p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-serif font-bold text-lg">Classic Scissors Cut</h3>
-                            <span class="font-bold text-base">¥ 4,000</span>
-                        </div>
-                        <p class="text-xs text-gray-600 mb-4">Tailored scissor cut for medium and long hairstyle lengths including wash &amp; blow styling.</p>
-                    </div>
-                    <div>
-                        <span class="duration block text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-3">40 Mins</span>
-                        <button onclick="openBookingModal('Classic Scissors Cut')" class="w-full bg-dark text-white py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors">Book Service</button>
-                    </div>
-                </div>
-
-                <div class="service-card service-item perm hover-lift bg-white border border-midgray p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-serif font-bold text-lg">Down Perm &amp; Cut</h3>
-                            <span class="font-bold text-base">¥ 7,500</span>
-                        </div>
-                        <p class="text-xs text-gray-600 mb-4">Side volume control perm combined with a clean tapered haircut for neat hair silhouette.</p>
-                    </div>
-                    <div>
-                        <span class="duration block text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-3">75 Mins</span>
-                        <button onclick="openBookingModal('Down Perm & Cut')" class="w-full bg-dark text-white py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors">Book Service</button>
-                    </div>
-                </div>
-
-                <div class="service-card service-item perm hover-lift bg-white border border-midgray p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-serif font-bold text-lg">Texture Wave Perm</h3>
-                            <span class="font-bold text-base">¥ 9,000</span>
-                        </div>
-                        <p class="text-xs text-gray-600 mb-4">Modern Japanese curly wave perm with deep nourishing hair care treatment.</p>
-                    </div>
-                    <div>
-                        <span class="duration block text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-3">90 Mins</span>
-                        <button onclick="openBookingModal('Texture Wave Perm')" class="w-full bg-dark text-white py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors">Book Service</button>
-                    </div>
-                </div>
-
-                <div class="service-card service-item package hover-lift bg-white border border-midgray p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-serif font-bold text-lg">VIP Grooming Package</h3>
-                            <span class="font-bold text-base">¥ 12,000</span>
-                        </div>
-                        <p class="text-xs text-gray-600 mb-4">Haircut, hot towel straight razor shave, scalp spa massage, facial treatment &amp; beverage.</p>
-                    </div>
-                    <div>
-                        <span class="duration block text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-3">90 Mins</span>
-                        <button onclick="openBookingModal('VIP Grooming Package')" class="w-full bg-dark text-white py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors">Book Service</button>
-                    </div>
-                </div>
-
-                <div class="service-card service-item package hover-lift bg-white border border-midgray p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-serif font-bold text-lg">Beard Sculpt &amp; Shave</h3>
-                            <span class="font-bold text-base">¥ 3,500</span>
-                        </div>
-                        <p class="text-xs text-gray-600 mb-4">Full beard lining, razor crisp edges, organic facial oil, and steaming towel application.</p>
-                    </div>
-                    <div>
-                        <span class="duration block text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-3">30 Mins</span>
-                        <button onclick="openBookingModal('Beard Sculpt & Shave')" class="w-full bg-dark text-white py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors">Book Service</button>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ACCESS & HOURS SECTION -->
-    <section id="access" class="section-mobile py-20 bg-white border-t border-midgray">
-        <div class="max-w-7xl mx-auto px-4 md:px-8">
-            
-            <div class="access-content grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <span class="section-subtitle text-xs uppercase tracking-widest text-gray-500 font-semibold block mb-2">Location &amp; Schedule</span>
-                    <h2 class="section-title font-serif font-bold text-3xl md:text-4xl uppercase tracking-wider mb-8">ACCESS &amp; HOURS</h2>
-
-                    <div class="space-y-6">
-                        <div class="access-item flex items-start gap-4">
-                            <div class="access-icon bg-lightgray border border-midgray p-3 rounded-full text-dark">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-serif font-bold text-base">Address</h4>
-                                <p class="text-xs text-gray-600 mt-1">123 Modern Edge Boulevard, Shinjuku, Tokyo 160-0022</p>
-                            </div>
-                        </div>
-
-                        <div class="access-item flex items-start gap-4">
-                            <div class="access-icon bg-lightgray border border-midgray p-3 rounded-full text-dark">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-serif font-bold text-base">Operating Hours</h4>
-                                <p class="text-xs text-gray-600 mt-1">Monday – Saturday: 10:00 AM – 8:00 PM</p>
-                                <p class="text-xs text-gray-600">Sunday &amp; Holidays: 10:00 AM – 6:00 PM</p>
-                            </div>
-                        </div>
-
-                        <div class="access-item flex items-start gap-4">
-                            <div class="access-icon bg-lightgray border border-midgray p-3 rounded-full text-dark">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h32a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-serif font-bold text-base">Contact &amp; Inquiries</h4>
-                                <p class="text-xs text-gray-600 mt-1">Phone: +81 3-5555-0192</p>
-                                <p class="text-xs text-gray-600">Email: booking@binushairsaloon.com</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Direct Reliable Google Maps Search Link -->
-                    <div class="mt-8">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Shinjuku+Tokyo+Barber+Shop" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="inline-block bg-dark text-white border-2 border-dark px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-dark transition-colors">
-                            Get Directions on Google Maps
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Google Map Preview Frame -->
-                <div class="map-box w-full h-[350px] bg-lightgray border border-midgray relative overflow-hidden">
-                    <iframe title="Barber Location Map" 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.487217988358!2d139.6993175!3d35.6920807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188cd0b6b11011%3A0x289721d120a16086!2sShinjuku%20Station!5e0!3m2!1sen!2sjp!4v1680000000000" 
-                            class="w-full h-full border-0" 
-                            allowfullscreen="" 
-                            loading="lazy">
-                    </iframe>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- BOOKING MODAL -->
-    <div id="bookingModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="booking-modal-box relative w-full max-w-lg bg-white p-6 md:p-8 border border-midgray shadow-2xl overflow-y-auto max-h-[90vh]">
-            
-            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-gray-500 hover:text-black">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-
-            <span class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold block mb-1">Instant Reservation</span>
-            <h3 class="font-serif font-bold text-2xl uppercase mb-6">BOOK YOUR APPOINTMENT</h3>
-
-            <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-700 mb-1">Full Name</label>
-                        <input type="text" id="guestName" required placeholder="John Doe" class="w-full p-3 border border-midgray text-xs focus:outline-none focus:border-dark">
-                    </div>
-
-                    <div>
-                        <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-700 mb-1">Email Address</label>
-                        <input type="email" id="guestEmail" required placeholder="john@example.com" class="w-full p-3 border border-midgray text-xs focus:outline-none focus:border-dark">
-                    </div>
-
-                    <div>
-                        <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-700 mb-1">Select Service</label>
-                        <select id="serviceSelect" required class="w-full p-3 border border-midgray text-xs focus:outline-none focus:border-dark bg-white">
-                            <option value="">Select a haircut service...</option>
-                            <option value="Signature Fade & Cut">Signature Fade & Cut (¥4,500)</option>
-                            <option value="Classic Scissors Cut">Classic Scissors Cut (¥4,000)</option>
-                            <option value="Down Perm & Cut">Down Perm & Cut (¥7,500)</option>
-                            <option value="Texture Wave Perm">Texture Wave Perm (¥9,000)</option>
-                            <option value="VIP Grooming Package">VIP Grooming Package (¥12,000)</option>
-                            <option value="Beard Sculpt & Shave">Beard Sculpt & Shave (¥3,500)</option>
-                        </select>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-700 mb-1">Date</label>
-                            <input type="date" id="bookingDate" required class="w-full p-3 border border-midgray text-xs focus:outline-none focus:border-dark">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-700 mb-1">Preferred Time</label>
-                            <input type="time" id="bookingTime" required class="w-full p-3 border border-midgray text-xs focus:outline-none focus:border-dark">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-6">
-                    <button type="submit" id="submitBtn" class="w-full bg-dark text-white py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors">
-                        Confirm Reservation
-                    </button>
-                </div>
-            </form>
-
-            <div id="bookingSuccess" class="hidden text-center py-8">
-                <div class="w-12 h-12 bg-dark text-white rounded-full flex items-center justify-center mx-auto mb-4">✓</div>
-                <h4 class="font-serif font-bold text-xl uppercase mb-2">RESERVATION CONFIRMED</h4>
-                <p class="text-xs text-gray-600 mb-6">A confirmation email has been dispatched via EmailJS.</p>
-                <button onclick="closeBookingModal()" class="bg-dark text-white px-6 py-2.5 text-xs font-bold uppercase tracking-widest">
-                    Done
-                </button>
-            </div>
-
-        </div>
+    <!-- Floating Cute Bubbles / Blobs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-pink-300/40 rounded-full blur-2xl animate-float-slow dark:bg-pink-600/20"></div>
+        <div class="absolute bottom-20 right-10 w-80 h-80 bg-purple-300/40 rounded-full blur-2xl animate-float-medium dark:bg-purple-600/20" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/3 w-64 h-64 bg-rose-200/40 rounded-full blur-2xl animate-float-slow dark:bg-rose-600/20" style="animation-delay: 2s;"></div>
     </div>
 
-    <!-- FOOTER -->
-    <footer class="bg-dark text-white py-8 border-t border-white/10 text-center">
-        <div class="max-w-7xl mx-auto px-4">
-            <a href="#home" class="font-serif font-bold text-lg tracking-widest uppercase block mb-2">BINUS HAIR SALOON</a>
-            <p class="text-[10px] text-gray-400 uppercase tracking-widest">© 2026 BINUS HAIR SALOON. ALL RIGHTS RESERVED.</p>
+    <!-- Header / Navbar -->
+    <header class="w-full max-w-4xl mx-auto px-6 py-6 flex items-center justify-between relative z-10">
+        <div class="flex items-center gap-3 group cursor-pointer">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-400 to-rose-400 flex items-center justify-center text-white shadow-lg shadow-pink-300/50 dark:shadow-none group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-heart text-xl animate-sparkle-anim"></i>
+            </div>
+            <div>
+                <span class="font-heading font-bold text-2xl tracking-wide bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 bg-clip-text text-transparent">
+                    Snap & Send ✨
+                </span>
+            </div>
         </div>
+
+        <!-- Dark/Light Mode Switcher -->
+        <button id="themeToggle" aria-label="Toggle Theme" class="p-3 rounded-2xl glass-cute hover:bg-white/90 dark:hover:bg-slate-800/90 transition-all text-pink-500 dark:text-pink-300 shadow-md active:scale-95">
+            <i id="themeIcon" class="fa-solid fa-moon text-xl"></i>
+        </button>
+    </header>
+
+    <!-- Main Content Box -->
+    <main class="w-full max-w-md mx-auto px-4 py-6 flex-1 flex flex-col justify-center relative z-10">
+        
+        <!-- Main Card Container -->
+        <div class="glass-cute rounded-3xl p-6 sm:p-8 shadow-xl shadow-pink-200/40 dark:shadow-none transition-all duration-300 relative">
+            
+            <!-- Floating Sparkle Icons -->
+            <i class="fa-solid fa-sparkles text-pink-300 absolute -top-3 -right-2 text-2xl animate-sparkle-anim"></i>
+            <i class="fa-solid fa-star text-purple-300 absolute bottom-4 -left-3 text-lg animate-sparkle-anim" style="animation-delay: 1.5s;"></i>
+
+            <!-- Header Text -->
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-bold tracking-tight mb-2 text-slate-800 dark:text-pink-100 flex items-center justify-center gap-2">
+                    Send Me a Pic! <span class="animate-bounce">📸</span>
+                </h1>
+                <p class="text-slate-600 dark:text-pink-200/70 text-sm font-medium">
+                    Take a photo or pick one from your camera roll 💖
+                </p>
+            </div>
+
+            <!-- Upload Area & Form -->
+            <form id="uploadForm" class="space-y-5">
+
+                <!-- Native Mobile Camera Input -->
+                <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" />
+
+                <!-- Cute Interactive Dropzone -->
+                <div id="dropZone" class="border-3 border-dashed border-pink-300 dark:border-pink-800/60 hover:border-pink-400 dark:hover:border-pink-500 rounded-3xl p-6 text-center transition-all cursor-pointer bg-pink-50/50 dark:bg-pink-950/20 group hover:shadow-inner">
+                    
+                    <!-- Default Dropzone Prompt -->
+                    <div id="uploadPrompt" class="flex flex-col items-center justify-center space-y-3 py-4">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-pink-200 to-rose-100 dark:from-pink-900/50 dark:to-purple-900/50 flex items-center justify-center text-pink-500 dark:text-pink-300 group-hover:scale-110 transition-transform duration-300 shadow-md">
+                            <i class="fa-solid fa-camera-retro text-3xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-base font-heading font-semibold text-pink-600 dark:text-pink-300">
+                                Tap here to snap or choose
+                            </p>
+                            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">
+                                High quality photos & selfies welcome ✨
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Photo Preview View -->
+                    <div id="previewContainer" class="hidden relative group/prev animate-pop-in">
+                        <img id="imagePreview" src="" alt="Photo Preview" class="max-h-64 w-auto mx-auto rounded-2xl object-contain shadow-lg border-2 border-pink-200 dark:border-pink-900" />
+                        <button type="button" id="removePhotoBtn" class="absolute -top-3 -right-3 bg-rose-500 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg hover:bg-rose-600 active:scale-90 transition-all" title="Remove image">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" disabled class="w-full py-4 px-6 bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 font-heading font-bold rounded-2xl shadow-sm transition-all duration-300 flex items-center justify-center gap-2 cursor-not-allowed text-lg">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Send Photo 💕</span>
+                </button>
+            </form>
+
+            <!-- Status Message Toast -->
+            <div id="statusToast" class="hidden mt-4 p-4 rounded-2xl text-center text-sm font-semibold transition-all animate-pop-in"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl mx-auto px-6 py-4 text-center text-xs text-pink-400 dark:text-pink-300/50 font-medium relative z-10">
+        <p>Made with 💖 for sharing moments instantly</p>
     </footer>
 
-    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <!-- JavaScript Logic -->
     <script>
-        // Mobile Navigation Menu Toggle
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('hidden');
-        }
+        /* ============================================================
+           🌸 YOUR CLOUDINARY CREDENTIALS GO HERE 🌸
+           Replace the text inside the quotes below with your info:
+        ============================================================ */
+        const CLOUD_NAME = "YOUR_CLOUD_NAME";       // e.g. "dxy123456"
+        const UPLOAD_PRESET = "YOUR_UPLOAD_PRESET"; // e.g. "my_cute_preset"
+        /* ============================================================ */
 
-        // Service Filter Tabs
-        function filterServices(category) {
-            const cards = document.querySelectorAll('.service-item');
-            const buttons = document.querySelectorAll('.category-btn');
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const dropZone = document.getElementById('dropZone');
+        const photoInput = document.getElementById('photoInput');
+        const uploadPrompt = document.getElementById('uploadPrompt');
+        const previewContainer = document.getElementById('previewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const removePhotoBtn = document.getElementById('removePhotoBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const uploadForm = document.getElementById('uploadForm');
+        const statusToast = document.getElementById('statusToast');
 
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-dark', 'text-white');
-                btn.classList.add('bg-white', 'text-dark');
-            });
-
-            event.target.classList.remove('bg-white', 'text-dark');
-            event.target.classList.add('bg-dark', 'text-white');
-
-            cards.forEach(card => {
-                if (category === 'all' || card.classList.contains(category)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        // Booking Modal Controls
-        function openBookingModal(serviceName = '') {
-            const modal = document.getElementById('bookingModal');
-            const serviceSelect = document.getElementById('serviceSelect');
-            
-            if (serviceName) {
-                serviceSelect.value = serviceName;
-            }
-
-            modal.classList.remove('hidden');
-        }
-
-        function closeBookingModal() {
-            const modal = document.getElementById('bookingModal');
-            const form = document.getElementById('bookingForm');
-            const successBox = document.getElementById('bookingSuccess');
-
-            modal.classList.add('hidden');
-            form.classList.remove('hidden');
-            successBox.classList.add('hidden');
-            form.reset();
-        }
-
-        // EmailJS Reservation Submission
-        function handleBookingSubmit(e) {
-            e.preventDefault();
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.disabled = true;
-            submitBtn.innerText = 'SENDING CONFIRMATION...';
-
-            const templateParams = {
-                user_name: document.getElementById('guestName').value,
-                user_email: document.getElementById('guestEmail').value,
-                service_name: document.getElementById('serviceSelect').value,
-                booking_date: document.getElementById('bookingDate').value,
-                booking_time: document.getElementById('bookingTime').value,
-            };
-
-            // EmailJS Dispatch
-            if (typeof emailjs !== 'undefined') {
-                emailjs.send('default_service', 'template_auto_reply', templateParams)
-                    .then(function() {
-                        document.getElementById('bookingForm').classList.add('hidden');
-                        document.getElementById('bookingSuccess').classList.remove('hidden');
-                        submitBtn.disabled = false;
-                        submitBtn.innerText = 'Confirm Reservation';
-                    }, function(error) {
-                        console.log('EmailJS Error:', error);
-                        // Show success view for seamless demo
-                        document.getElementById('bookingForm').classList.add('hidden');
-                        document.getElementById('bookingSuccess').classList.remove('hidden');
-                        submitBtn.disabled = false;
-                        submitBtn.innerText = 'Confirm Reservation';
-                    });
+        // Dark / Light Theme Toggle Logic
+        function initTheme() {
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-sun text-xl text-yellow-300';
             } else {
-                document.getElementById('bookingForm').classList.add('hidden');
-                document.getElementById('bookingSuccess').classList.remove('hidden');
-                submitBtn.disabled = false;
-                submitBtn.innerText = 'Confirm Reservation';
+                document.documentElement.classList.remove('dark');
+                themeIcon.className = 'fa-solid fa-moon text-xl text-pink-500';
             }
+        }
+        initTheme();
+
+        themeToggle.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+                themeIcon.className = 'fa-solid fa-moon text-xl text-pink-500';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+                themeIcon.className = 'fa-solid fa-sun text-xl text-yellow-300';
+            }
+        });
+
+        // Dropzone & File Input Actions
+        dropZone.addEventListener('click', (e) => {
+            if (e.target.closest('#removePhotoBtn')) return;
+            photoInput.click();
+        });
+
+        photoInput.addEventListener('change', () => {
+            if (photoInput.files.length > 0) {
+                handleFileSelect(photoInput.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                uploadPrompt.classList.add('hidden');
+                previewContainer.classList.remove('hidden');
+
+                // Enable Submit Button with cute active styling
+                submitBtn.disabled = false;
+                submitBtn.className = "w-full py-4 px-6 bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 hover:from-pink-500 hover:to-rose-500 active:scale-95 text-white font-heading font-bold rounded-2xl shadow-lg shadow-pink-300/50 dark:shadow-none transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer text-lg";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        removePhotoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearPhotoSelection();
+        });
+
+        function clearPhotoSelection() {
+            photoInput.value = '';
+            imagePreview.src = '';
+            previewContainer.classList.add('hidden');
+            uploadPrompt.classList.remove('hidden');
+
+            submitBtn.disabled = true;
+            submitBtn.className = "w-full py-4 px-6 bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 font-heading font-bold rounded-2xl shadow-sm transition-all duration-300 flex items-center justify-center gap-2 cursor-not-allowed text-lg";
+        }
+
+        // Direct Cloudinary Upload Submission
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const file = photoInput.files[0];
+            if (!file) return;
+
+            // Check if credentials are set
+            if (CLOUD_NAME === "YOUR_CLOUD_NAME" || UPLOAD_PRESET === "YOUR_UPLOAD_PRESET") {
+                showToast("⚠️ Please add your Cloudinary Cloud Name and Upload Preset at the bottom of the script tag in your HTML file!", "error");
+                return;
+            }
+
+            // Set Uploading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-heart fa-spin"></i> <span>Sending...</span>`;
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', UPLOAD_PRESET);
+
+                const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.secure_url) {
+                    showToast("✨ Photo sent successfully! Thank you! 💖", "success");
+                    clearPhotoSelection();
+                } else {
+                    showToast("Failed to upload: " + (data.error?.message || "Check credentials"), "error");
+                }
+            } catch (err) {
+                showToast("Network error uploading photo. Please try again!", "error");
+            } finally {
+                resetSubmitButton();
+            }
+        });
+
+        function resetSubmitButton() {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Send Photo 💕</span>`;
+        }
+
+        function showToast(message, type = 'success') {
+            statusToast.classList.remove('hidden', 'bg-pink-100', 'text-pink-700', 'bg-rose-100', 'text-rose-700');
+            if (type === 'success') {
+                statusToast.className = "mt-4 p-4 rounded-2xl text-center text-sm font-semibold transition-all animate-pop-in bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-200 border border-pink-300 dark:border-pink-800";
+            } else {
+                statusToast.className = "mt-4 p-4 rounded-2xl text-center text-sm font-semibold transition-all animate-pop-in bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-200 border border-rose-300 dark:border-rose-800";
+            }
+
+            statusToast.textContent = message;
+
+            setTimeout(() => {
+                statusToast.classList.add('hidden');
+            }, 6000);
         }
     </script>
 </body>
